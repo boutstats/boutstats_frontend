@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "boutstats synthetic demo",
+  title: "boutstats",
   description:
-    "Local demonstration of synthetic wrestling bout ingestion. Synthetic Test Data only.",
+    "Wrestling statistics catalog from the NestJS API, plus a synthetic ingestion demo.",
 };
 
 const themeScript = `
