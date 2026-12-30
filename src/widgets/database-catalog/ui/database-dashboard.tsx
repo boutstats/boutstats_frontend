@@ -2,15 +2,22 @@
 
 import { AlertTriangle, Database } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { athleteLabel } from "@/entities/athlete";
+import {
+  fetchCatalog,
+  fetchHealth,
+  type CatalogSnapshot,
+  type HealthResponse,
+} from "@/shared/api";
+import { Alert, AlertDescription, AlertTitle } from "@/shared/ui/alert";
+import { Badge } from "@/shared/ui/badge";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/ui/card";
 import {
   Table,
   TableBody,
@@ -18,18 +25,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import {
-  fetchCatalog,
-  fetchHealth,
-  type CatalogSnapshot,
-  type HealthResponse,
-} from "@/lib/api";
-
-function athleteLabel(givenName: string | null, familyName: string | null): string {
-  const label = [givenName, familyName].filter(Boolean).join(" ").trim();
-  return label.length > 0 ? label : "Unnamed athlete";
-}
+} from "@/shared/ui/table";
 
 export function DatabaseDashboard() {
   const [health, setHealth] = useState<HealthResponse | null>(null);

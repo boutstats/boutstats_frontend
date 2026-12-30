@@ -1,11 +1,5 @@
-import { DatabaseDashboard } from "@/components/database-dashboard";
-import { SyntheticDashboard } from "@/components/synthetic-dashboard";
+import { HomePage } from "@/_pages/home";
 
 export default function Home() {
-  return (
-    <>
-      <DatabaseDashboard />
-      <SyntheticDashboard />
-    </>
-  );
+  return <HomePage />;
 }

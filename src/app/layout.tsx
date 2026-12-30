@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { AppHeader } from "@/widgets/app-header";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,12 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <header className="border-b">
-          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3">
-            <p className="text-sm font-medium">boutstats</p>
-            <ThemeToggle />
-          </div>
-        </header>
+        <AppHeader />
         <main className="flex-1">{children}</main>
       </body>
     </html>
