@@ -3,16 +3,21 @@
 import { AlertTriangle, Database, Play } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import {
+  fetchLatestRun,
+  startSyntheticRun,
+  type SyntheticRunSnapshot,
+} from "@/shared/api";
+import { Alert, AlertDescription, AlertTitle } from "@/shared/ui/alert";
+import { Badge } from "@/shared/ui/badge";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/ui/card";
 import {
   Table,
   TableBody,
@@ -20,12 +25,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import {
-  fetchLatestRun,
-  startSyntheticRun,
-  type SyntheticRunSnapshot,
-} from "@/lib/api";
+} from "@/shared/ui/table";
 
 function statusLabel(status: SyntheticRunSnapshot["status"]): string {
   switch (status) {
