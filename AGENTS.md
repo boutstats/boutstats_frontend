@@ -39,11 +39,12 @@
 
 Текущая карта:
 
-- `src/app` — корневой layout и `/`
+- `src/app` — корневой layout, `/` и demo-маршрут `/demo/tournaments`
 - `src/_pages/home` — главная
-- `src/widgets/app-header`, `src/widgets/database-catalog`, `src/widgets/synthetic-ingestion`
+- `src/_pages/tournaments` — демонстрационная страница каталога турниров
+- `src/widgets/app-header`, `src/widgets/database-catalog`, `src/widgets/synthetic-ingestion`, `src/widgets/tournament-catalog`
 - `src/features/toggle-theme`
-- `src/entities/athlete`, `src/entities/match`
+- `src/entities/athlete`, `src/entities/match`, `src/entities/tournament`
 - `src/shared/ui`, `src/shared/api`, `src/shared/lib`, `src/shared/config`
 
 ## Контекст и приоритеты

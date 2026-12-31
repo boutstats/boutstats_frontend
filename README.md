@@ -27,6 +27,7 @@ Frontend отвечает за пользовательский интерфей
 Скопируйте `.env.example` в `.env.local` при необходимости. Секреты базы данных во frontend не задаются.
 
 - `NEXT_PUBLIC_API_BASE_URL` — базовый URL API. Локально по умолчанию `http://localhost:3001`. На Railway укажите публичный URL backend **до сборки**, потому что Next.js вшивает `NEXT_PUBLIC_*` на этапе `next build`.
+- `NEXT_PUBLIC_BOUTSTATS_SYNTHETIC_CATALOG_UI` — включает демонстрационную страницу `/demo/tournaments`. По умолчанию флаг выключен: ссылка Tournaments не показывается, маршрут недоступен, запросы к `GET /api/synthetic/tournaments` не выполняются. Значение `1` включает demo UI. Как и другие `NEXT_PUBLIC_*`, флаг вшивается при `next build` или при старте `next dev`; после изменения нужна пересборка или перезапуск dev-сервера.
 
 ## Команды
 
@@ -44,6 +45,8 @@ npm run typecheck
 ## Страница
 
 Главная показывает состояние PostgreSQL, список таблиц и строки athletes/matches, если схема уже создана. Ниже остаётся демонстрация **Synthetic Test Data**.
+
+При `NEXT_PUBLIC_BOUTSTATS_SYNTHETIC_CATALOG_UI=1` доступен технический маршрут `/demo/tournaments`. Он читает изолированный `GET /api/synthetic/tournaments` локального backend и явно помечает строки как Synthetic Test Data. Это не публичная страница Tournaments из MVP. Для локальной проверки backend запускайте с `BOUTSTATS_SYNTHETIC_CATALOG_API=1`, `BOUTSTATS_ISOLATE_DATABASE=1` и пустым или изолированным `DATABASE_URL`. Тестовый frontend должен обращаться к локальному API, не к Railway.
 
 ## Процесс разработки
 
