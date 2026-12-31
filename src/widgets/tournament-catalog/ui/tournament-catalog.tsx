@@ -214,6 +214,10 @@ export function TournamentCatalog() {
     setStatus("loading");
     setErrorMessage(null);
     setFilters(DEFAULT_FILTERS);
+    // DEFAULT_FILTERS is a stable object. Reset must still reload when the
+    // current filters are already at that initial state, including a repeated
+    // click or a reset during an in-flight request.
+    setReloadKey((value) => value + 1);
   }
 
   return (
